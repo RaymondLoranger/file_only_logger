@@ -107,7 +107,7 @@ Check.log_warning("generate-line-break")
 • File: iex:4
 ```
 
-## Note
+#### Note
 
 If you'd like to write a message to both the log files _and the console_,
 simply change the macro to a function like so...
