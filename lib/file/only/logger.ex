@@ -218,7 +218,7 @@ defmodule File.Only.Logger do
   end
 
   @doc ~S'''
-  Returns a formatted heredoc to trace a message from the given `env`
+  Returns a formatted heredoc tracing a message from the given `env`
   (`Macro.Env`).
 
   ## Examples
@@ -238,7 +238,7 @@ defmodule File.Only.Logger do
   end
 
   @doc ~S'''
-  Returns a formatted heredoc to trace a message from the given `env`
+  Returns a formatted heredoc tracing a message from the given `env`
   (`Macro.Env`) and `module`.
 
   ## Examples

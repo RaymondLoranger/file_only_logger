@@ -49,11 +49,11 @@ simply cause the message to be ignored.
 
 The configuration values for log level are:
 
-- :all (default)
-- :none
-- [Level](https://hexdocs.pm/logger/Logger.html#module-levels)
+- `:all` (default)
+- `:none`
+- [`level`](https://hexdocs.pm/logger/Logger.html#module-levels)
 
-You may use file `config/runtime.exs` to configure the above log level:
+You may configure `:level` in `config/config.exs` or `config/runtime.exs`:
 
 ```elixir
 import Config
