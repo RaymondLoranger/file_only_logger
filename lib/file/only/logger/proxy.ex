@@ -59,8 +59,8 @@ defmodule File.Only.Logger.Proxy do
   end
 
   @doc """
-  Returns a `"<module>.<function>/<arity>"` string (e.g. `"My.Math.sqrt/1"`)
-  from the given `env` (`Macro.Env`).
+  Returns string `"<module>.<function>/<arity>"` (e.g. `"Math.sqrt/1"`) from
+  the given `env` (`Macro.Env`).
 
   ## Examples
 
