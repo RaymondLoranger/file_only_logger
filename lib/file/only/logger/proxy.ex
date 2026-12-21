@@ -59,8 +59,8 @@ defmodule File.Only.Logger.Proxy do
   end
 
   @doc """
-  Returns string "<module>.<function>/<arity>" e.g. "My.Math.sqrt/1" from the
-  given `env` (`Macro.Env`).
+  Returns a `"<module>.<function>/<arity>"` string (e.g. `"My.Math.sqrt/1"`)
+  from the given `env` (`Macro.Env`).
 
   ## Examples
 
@@ -118,15 +118,17 @@ defmodule File.Only.Logger.Proxy do
   def line(%Macro.Env{line: line} = _env), do: line
 
   @doc ~S'''
-  Will prefix `string` with "\n<padding>" if `string` is longer than
-  `<line_length>` - `offset` where `<padding>` and `<line_length>` are
-  respectively the `:padding` and `:line_length` options.
+  Prefixes `string` with `"\\n#{padding}"` if its length exceeds
+  `line_length - offset`.
+
+  `padding` and `line_length` are specified via the `:padding` and
+  `:line_length` options, respectively.
 
   ## Options
 
     * `:line_length` (positive integer) - the preferred line length of messages
       sent to log files. Defaults to `80`.
-    * `:padding` (string) - Filler inserted after the line break. Defaults to
+    * `:padding` (string) - filler inserted after the line break. Defaults to
       `"\s\s"`.
 
   ## Examples
@@ -227,7 +229,7 @@ defmodule File.Only.Logger.Proxy do
   def mod(module), do: inspect(module)
 
   @doc ~S'''
-  Returns a formatted heredoc to trace a message from the given `env`
+  Returns a formatted heredoc tracing a message from the given `env`
   (`Macro.Env`).
 
   ## Examples
@@ -251,7 +253,7 @@ defmodule File.Only.Logger.Proxy do
   end
 
   @doc ~S'''
-  Returns a formatted heredoc to trace a message from the given `env`
+  Returns a formatted heredoc tracing a message from the given `env`
   (`Macro.Env`) and `module`.
 
   ## Examples
