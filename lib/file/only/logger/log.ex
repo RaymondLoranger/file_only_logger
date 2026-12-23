@@ -10,7 +10,7 @@ defmodule File.Only.Logger.Log do
     Logger.error("""
     \nError adding logger handler...
     • Handler id: #{inspect(handler_id)}
-    • Call: ':logger.add_handler/3'
+    • Function invoked: ':logger.add_handler/3'
     • Reason: #{inspect(reason) |> maybe_break(10)}
     #{from(env, __MODULE__)}\
     """)
@@ -20,7 +20,7 @@ defmodule File.Only.Logger.Log do
     Logger.error("""
     \nError updating logger handler config...
     • Handler id: #{inspect(handler_id)}
-    • Call: ':logger.update_handler_config/3'
+    • Function invoked: ':logger.update_handler_config/3'
     • Reason: #{inspect(reason) |> maybe_break(10)}
     #{from(env, __MODULE__)}\
     """)
@@ -29,7 +29,7 @@ defmodule File.Only.Logger.Log do
   def error(:handlers, {reason, app, env}) do
     Logger.error("""
     \nError adding configured handlers...
-    • Call: 'Logger.add_handlers/1'
+    • Function invoked: 'Logger.add_handlers/1'
     • App argument: #{inspect(app)}
     • Reason: #{inspect(reason) |> maybe_break(10)}
     #{from(env, __MODULE__)}\

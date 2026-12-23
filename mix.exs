@@ -4,7 +4,7 @@ defmodule File.Only.Logger.MixProject do
   def project do
     [
       app: :file_only_logger,
-      version: "0.2.83",
+      version: "0.2.84",
       elixir: "~> 1.11",
       start_permanent: Mix.env() == :prod,
       name: "FileOnly Logger",
@@ -12,7 +12,14 @@ defmodule File.Only.Logger.MixProject do
       description: description(),
       package: package(),
       deps: deps(),
-      docs: [main: "readme", extras: ["README.md"]]
+      docs: docs()
+    ]
+  end
+
+  defp docs do
+    [
+      main: "readme",
+      extras: ["README.md"]
     ]
   end
 
