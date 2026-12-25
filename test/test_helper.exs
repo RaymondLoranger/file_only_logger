@@ -1,9 +1,7 @@
-# Truncate log files before test...
-for handler_id <- :logger.get_handler_ids(),
-    handler_id not in [:default, :ssl_handler] do
-  {:ok, %{config: %{file: path}}} = :logger.get_handler_config(handler_id)
-  # `File.rm/1` would prevent test logging when file_check > 0.
-  {:ok, _pid} = File.open(path, [:write])
+# Truncate log files before tests...
+# NOTE: `File.rm/1` would break logging when file_check > 0.
+for %{config: %{file: path}} <- :logger.get_handler_config() do
+  File.write!(path, "")
 end
 
 ExUnit.start()
