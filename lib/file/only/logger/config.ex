@@ -59,8 +59,8 @@ defmodule File.Only.Logger.Config do
   end
 
   defmacro add_handler(level) do
-    # Relative to wherever the BEAM (Erlang VM) was started...
-    path = ~c"./log/#{level}.log"
+    # Relative to the parent root...
+    path = ~c"#{File.cwd!()}/log/#{level}.log"
     config = %{@config | file: path}
     config = %{level: level, config: config, formatter: @formatter}
     config = Macro.escape(config)
