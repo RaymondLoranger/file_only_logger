@@ -4,7 +4,7 @@ defmodule File.Only.Logger.MixProject do
   def project do
     [
       app: :file_only_logger,
-      version: "0.2.86",
+      version: "0.2.87",
       elixir: "~> 1.11",
       start_permanent: Mix.env() == :prod,
       name: "FileOnly Logger",
@@ -12,7 +12,8 @@ defmodule File.Only.Logger.MixProject do
       description: description(),
       package: package(),
       deps: deps(),
-      docs: docs()
+      docs: docs(),
+      dialyzer: [plt_add_apps: [:mix]]
     ]
   end
 

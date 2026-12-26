@@ -59,8 +59,13 @@ defmodule File.Only.Logger.Config do
   end
 
   defmacro add_handler(level) do
-    # Relative to the parent root...
-    path = ~c"#{File.cwd!()}/log/#{level}.log"
+    parent_root =
+      case Code.ensure_loaded(Mix.Project) do
+        {:module, _module} -> Mix.Project.deps_path() |> Path.dirname()
+        {:error, _reason} -> File.cwd!()
+      end
+
+    path = ~c"#{parent_root}/log/#{level}.log"
     config = %{@config | file: path}
     config = %{level: level, config: config, formatter: @formatter}
     config = Macro.escape(config)
